@@ -1,256 +1,279 @@
 <!doctype html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>ALLO DOUDOU</title>
-    <style>
-      :root {
-        --pink: #ff3ea5;
-        --yellow: #ffe66d;
-        --violet: #6c63ff;
-      }
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Un jeu d'enquête fictif : observe les dossiers et devine qui est policier ou criminel.">
+  <title>Dossier 09 — Le jeu d'enquête</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101114;
+      --panel: #191b20;
+      --panel-light: #22252c;
+      --text: #f3f0e9;
+      --muted: #a4a6ad;
+      --red: #ff5b56;
+      --blue: #70a7ff;
+      --lime: #d7ff70;
+      --line: rgba(255,255,255,.1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background: radial-gradient(ellipse at 50% -20%, #34323c 0, transparent 48%), var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    button { font: inherit; }
+    .page { width: min(1120px, calc(100% - 40px)); margin: 0 auto; padding: 28px 0 42px; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid var(--line); padding-bottom: 20px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-size: 13px; font-weight: 850; letter-spacing: .14em; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid #474951; border-radius: 12px; color: var(--lime); font-size: 19px; }
+    .header-note { color: var(--muted); font-size: 12px; letter-spacing: .07em; text-transform: uppercase; }
+    .intro { padding: clamp(36px, 7vw, 72px) 0 30px; text-align: center; }
+    .eyebrow { color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
+    h1 { margin: 12px 0 10px; font-size: clamp(38px, 7vw, 72px); line-height: .98; letter-spacing: -.065em; }
+    h1 span { color: var(--red); }
+    .intro p { max-width: 550px; margin: 0 auto; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .game { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 18px; align-items: stretch; }
+    .portrait-card, .play-card { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
+    .portrait-top { display: flex; justify-content: space-between; align-items: center; padding: 17px 20px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .case-id { color: var(--lime); }
+    .portrait-wrap { position: relative; min-height: 350px; display: grid; place-items: center; overflow: hidden; background: #262932; }
+    .portrait-wrap::before, .portrait-wrap::after { position: absolute; content: ""; width: 230px; height: 230px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; }
+    .portrait-wrap::after { width: 320px; height: 320px; }
+    .portrait { position: relative; z-index: 1; width: min(74%, 300px); height: auto; filter: drop-shadow(0 22px 24px rgba(0,0,0,.32)); }
+    .photo-stamp { position: absolute; z-index: 2; right: 18px; bottom: 17px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 7px; color: rgba(255,255,255,.7); background: rgba(15,16,19,.45); font-size: 10px; letter-spacing: .12em; transform: rotate(-4deg); }
+    .caption { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 17px 20px 19px; }
+    .caption strong { display: block; font-size: 15px; }
+    .caption small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .status-dot { flex: 0 0 auto; width: 10px; height: 10px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 14px rgba(215,255,112,.5); }
+    .play-card { display: flex; flex-direction: column; padding: 24px; }
+    .score-row { display: flex; justify-content: space-between; align-items: start; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .score-label { color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .score { margin-top: 5px; font-size: 32px; font-weight: 850; letter-spacing: -.05em; }
+    .round { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); font-size: 12px; }
+    .question { margin: auto 0; padding: 28px 0; }
+    .question h2 { margin: 0 0 8px; font-size: 25px; letter-spacing: -.04em; }
+    .question p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .choices { display: grid; gap: 10px; }
+    .choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 16px; border: 1px solid var(--line); border-radius: 11px; color: var(--text); background: var(--panel-light); cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .choice:hover:not(:disabled) { transform: translateY(-2px); border-color: #676a75; }
+    .choice:focus-visible, .next:focus-visible, .restart:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
+    .choice:disabled { cursor: default; }
+    .choice-name { display: flex; align-items: center; gap: 11px; font-weight: 750; }
+    .choice-icon { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 8px; background: rgba(255,255,255,.06); }
+    .choice-arrow { color: var(--muted); }
+    .choice.selected-correct { border-color: var(--lime); background: rgba(215,255,112,.1); }
+    .choice.selected-wrong { border-color: var(--red); background: rgba(255,91,86,.1); }
+    .feedback { min-height: 46px; padding-top: 14px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .feedback.good { color: var(--lime); }
+    .feedback.bad { color: #ff928d; }
+    .next, .restart { width: 100%; min-height: 49px; border: 0; border-radius: 10px; color: #15170e; background: var(--lime); font-weight: 850; cursor: pointer; transition: filter .2s ease, transform .2s ease; }
+    .next:hover, .restart:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .next:disabled { color: #777a70; background: #34363a; cursor: not-allowed; transform: none; }
+    .disclaimer { margin: 22px 0 0; color: #777982; text-align: center; font-size: 11px; line-height: 1.6; }
+    footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 34px; padding-top: 17px; border-top: 1px solid var(--line); color: #777982; font-size: 11px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 760px) {
+      .page { width: min(100% - 28px, 540px); padding-top: 17px; }
+      .header-note { display: none; }
+      .intro { padding: 42px 0 24px; }
+      .game { grid-template-columns: 1fr; }
+      .portrait-wrap { min-height: 290px; }
+      .play-card { min-height: 380px; }
+      .question { margin: 0; padding: 23px 0; }
+      footer { flex-direction: column; align-items: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="brand"><span class="brand-mark" aria-hidden="true">⌕</span> DOSSIER 09</div>
+      <div class="header-note">Jeu d'observation · Saison 01</div>
+    </header>
 
-      * { box-sizing: border-box; }
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <div class="eyebrow">Affaire en cours — à toi de jouer</div>
+        <h1 id="title">Qui est <span>qui&nbsp;?</span></h1>
+        <p>Observe chaque portrait, fais ton choix et découvre la réponse. Policier ou criminel&nbsp;? Chaque bonne réponse te rapporte un point.</p>
+      </section>
 
-      body {
-        margin: 0;
-        min-height: 100vh;
-        overflow: hidden;
-        display: grid;
-        place-items: center;
-        color: white;
-        font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
-        background:
-          radial-gradient(circle at 20% 20%, rgba(255,255,255,.25) 0 4px, transparent 5px),
-          linear-gradient(135deg, #6c63ff 0%, #ff3ea5 55%, #ff8a00 100%);
-        background-size: 42px 42px, cover;
-      }
+      <section class="game" aria-label="Jeu de devinettes">
+        <article class="portrait-card" aria-label="Portrait du dossier">
+          <div class="portrait-top"><span>Pièce à conviction</span><span class="case-id" id="caseId">DOSSIER 01</span></div>
+          <div class="portrait-wrap" id="portraitWrap">
+            <svg class="portrait" id="portrait" viewBox="0 0 280 330" role="img" aria-label="Portrait illustré d'un personnage fictif"></svg>
+            <span class="photo-stamp">ARCHIVE • FICTIVE</span>
+          </div>
+          <div class="caption"><div><strong id="personName">Alex Martin</strong><small>Personnage fictif · portrait illustré</small></div><span class="status-dot" aria-hidden="true"></span></div>
+        </article>
 
-      .scene {
-        position: relative;
-        width: min(92vw, 900px);
-        height: 92vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-      }
-
-      h1 {
-        margin: 0 0 -8px;
-        z-index: 3;
-        text-align: center;
-        font-size: clamp(72px, 15vw, 180px);
-        line-height: .82;
-        letter-spacing: -0.06em;
-        color: var(--yellow);
-        text-shadow:
-          7px 7px 0 #ff2878,
-          14px 14px 0 #4d35b5,
-          0 12px 25px rgba(76, 23, 89, .35);
-        transform: rotate(-2deg);
-        animation: titlePop 1.2s ease-in-out infinite alternate;
-      }
-
-      .character {
-        position: relative;
-        width: 310px;
-        height: 430px;
-        transform-origin: 50% 90%;
-        animation: dance 700ms ease-in-out infinite alternate;
-        filter: drop-shadow(0 24px 18px rgba(40, 15, 75, .28));
-      }
-
-      .head {
-        position: absolute;
-        z-index: 4;
-        top: 4px;
-        left: 92px;
-        width: 126px;
-        height: 126px;
-        border: 8px solid #35235a;
-        border-radius: 48% 52% 46% 54%;
-        background: #9a5c40;
-        animation: headGroove 700ms ease-in-out infinite alternate;
-      }
-
-      .hair {
-        position: absolute;
-        z-index: 6;
-        top: -24px;
-        left: 76px;
-        width: 160px;
-        height: 88px;
-        border: 8px solid #35235a;
-        border-radius: 55% 55% 35% 35%;
-        background:
-          radial-gradient(circle at 20% 45%, #4d2a55 0 16px, transparent 17px),
-          radial-gradient(circle at 50% 35%, #4d2a55 0 22px, transparent 23px),
-          radial-gradient(circle at 78% 48%, #4d2a55 0 18px, transparent 19px),
-          #351d3d;
-        transform: rotate(-5deg);
-      }
-
-      .eye {
-        position: absolute;
-        top: 49px;
-        width: 18px;
-        height: 18px;
-        border: 5px solid #35235a;
-        border-radius: 50%;
-        background: white;
-      }
-      .eye.left { left: 31px; }
-      .eye.right { right: 31px; }
-
-      .mouth {
-        position: absolute;
-        left: 43px;
-        bottom: 23px;
-        width: 42px;
-        height: 22px;
-        border: 6px solid #35235a;
-        border-radius: 10px 10px 25px 25px;
-        background: #f66;
-        transform: rotate(-3deg);
-      }
-
-      .body {
-        position: absolute;
-        z-index: 3;
-        top: 112px;
-        left: 82px;
-        width: 146px;
-        height: 185px;
-        border: 8px solid #35235a;
-        border-radius: 44% 44% 34% 34%;
-        background: linear-gradient(145deg, #ffdc52 0 55%, #ffad20 56%);
-      }
-
-      .arm {
-        position: absolute;
-        z-index: 2;
-        top: 130px;
-        width: 58px;
-        height: 170px;
-        border: 8px solid #35235a;
-        border-radius: 50%;
-        background: #9a5c40;
-        transform-origin: 50% 20%;
-      }
-      .arm.left { left: 28px; transform: rotate(42deg); animation: armLeft 700ms ease-in-out infinite alternate; }
-      .arm.right { right: 28px; transform: rotate(-42deg); animation: armRight 700ms ease-in-out infinite alternate; }
-
-      .hips {
-        position: absolute;
-        z-index: 2;
-        top: 268px;
-        left: 68px;
-        width: 174px;
-        height: 95px;
-        border: 8px solid #35235a;
-        border-radius: 48%;
-        background: #66d7cf;
-        animation: hips 350ms ease-in-out infinite alternate;
-      }
-
-      .leg {
-        position: absolute;
-        z-index: 1;
-        top: 325px;
-        width: 72px;
-        height: 105px;
-        border: 8px solid #35235a;
-        border-radius: 25px 25px 45px 45px;
-        background: #9a5c40;
-      }
-      .leg.left { left: 66px; transform: rotate(8deg); }
-      .leg.right { right: 66px; transform: rotate(-8deg); }
-
-      .shoe {
-        position: absolute;
-        bottom: -10px;
-        width: 82px;
-        height: 38px;
-        border: 8px solid #35235a;
-        border-radius: 50%;
-        background: #ff3ea5;
-      }
-      .leg.left .shoe { left: -18px; transform: rotate(-8deg); }
-      .leg.right .shoe { right: -18px; transform: rotate(8deg); }
-
-      .spark {
-        position: absolute;
-        color: white;
-        font-size: 56px;
-        animation: twinkle 1s ease-in-out infinite alternate;
-      }
-      .spark.one { left: 7%; top: 28%; }
-      .spark.two { right: 8%; top: 18%; animation-delay: .35s; }
-      .spark.three { right: 12%; bottom: 20%; animation-delay: .65s; }
-
-      @keyframes dance {
-        from { transform: translateY(0) rotate(-4deg) scaleX(.96); }
-        to { transform: translateY(8px) rotate(4deg) scaleX(1.04); }
-      }
-      @keyframes hips {
-        from { transform: translateX(-12px) rotate(-8deg) scaleY(.82); }
-        to { transform: translateX(12px) rotate(8deg) scaleY(1.08); }
-      }
-      @keyframes headGroove {
-        from { transform: translateX(-8px) rotate(-7deg); }
-        to { transform: translateX(8px) rotate(7deg); }
-      }
-      @keyframes armLeft {
-        from { transform: rotate(62deg) translateY(-8px); }
-        to { transform: rotate(24deg) translateY(8px); }
-      }
-      @keyframes armRight {
-        from { transform: rotate(-24deg) translateY(8px); }
-        to { transform: rotate(-62deg) translateY(-8px); }
-      }
-      @keyframes titlePop {
-        from { transform: rotate(-2deg) scale(.96); }
-        to { transform: rotate(1deg) scale(1.04); }
-      }
-      @keyframes twinkle {
-        from { opacity: .35; transform: scale(.7) rotate(-20deg); }
-        to { opacity: 1; transform: scale(1.25) rotate(20deg); }
-      }
-
-      @media (max-height: 650px) {
-        h1 { font-size: clamp(52px, 12vh, 110px); }
-        .character { transform: scale(.72); margin: -45px 0 -70px; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after { animation-duration: 2s !important; }
-      }
-    </style>
-  </head>
-  <body>
-    <main class="scene" aria-label="Bienvenue sur Allo Doudou">
-      <span class="spark one" aria-hidden="true">✦</span>
-      <span class="spark two" aria-hidden="true">★</span>
-      <span class="spark three" aria-hidden="true">✦</span>
-
-      <h1>ALLO<br />DOUDOU</h1>
-
-      <div class="character" role="img" aria-label="Personnage cartoon qui danse">
-        <div class="arm left"></div>
-        <div class="arm right"></div>
-        <div class="leg left"><div class="shoe"></div></div>
-        <div class="leg right"><div class="shoe"></div></div>
-        <div class="hips"></div>
-        <div class="body"></div>
-        <div class="head">
-          <div class="eye left"></div>
-          <div class="eye right"></div>
-          <div class="mouth"></div>
-        </div>
-        <div class="hair"></div>
-      </div>
+        <article class="play-card">
+          <div class="score-row"><div><div class="score-label">Ton score</div><div class="score" id="score" aria-live="polite">0 <span style="color:var(--muted);font-size:16px;font-weight:600">/ 0</span></div></div><div class="round" id="round">1 / 8</div></div>
+          <div class="question"><h2 id="questionTitle">À ton avis ?</h2><p id="questionText">Regarde bien le portrait et choisis le rôle de cette personne.</p></div>
+          <div class="choices" id="choices" role="group" aria-label="Choisis un rôle">
+            <button class="choice" type="button" data-answer="Policier"><span class="choice-name"><span class="choice-icon" aria-hidden="true">★</span> Policier</span><span class="choice-arrow" aria-hidden="true">→</span></button>
+            <button class="choice" type="button" data-answer="Criminel"><span class="choice-name"><span class="choice-icon" aria-hidden="true">◈</span> Criminel</span><span class="choice-arrow" aria-hidden="true">→</span></button>
+          </div>
+          <div class="feedback" id="feedback" role="status" aria-live="polite">Choisis une réponse pour continuer.</div>
+          <button class="next" id="nextButton" type="button" disabled>Valider mon choix</button>
+          <button class="restart" id="restartButton" type="button" hidden>Rejouer une partie</button>
+        </article>
+      </section>
+      <p class="disclaimer">Tous les personnages et portraits de ce jeu sont fictifs. Le rôle ne peut pas être déduit de l'apparence d'une personne réelle.</p>
     </main>
-  </body>
+    <footer><span>DOSSIER 09 — Jeu d'observation</span><span>Une partie · 8 dossiers</span></footer>
+  </div>
+
+  <script>
+    // Personnages et réponses fictifs : les rôles sont attribués au hasard, sans indice physique.
+    const people = [
+      { name: "Alex Martin", skin: "#d8a17e", hair: "#352b2b", shirt: "#657b8c", bg: "#39424c" },
+      { name: "Samira Benali", skin: "#a96f52", hair: "#211c24", shirt: "#95736b", bg: "#45404a" },
+      { name: "Noé Bernard", skin: "#f0c5a1", hair: "#be8252", shirt: "#5d786b", bg: "#344747" },
+      { name: "Lina Moreau", skin: "#c98e69", hair: "#30201e", shirt: "#7d7097", bg: "#423b50" },
+      { name: "Malo Petit", skin: "#e2b294", hair: "#44352e", shirt: "#9a7354", bg: "#4a4036" },
+      { name: "Inès Diallo", skin: "#704632", hair: "#17151a", shirt: "#63768c", bg: "#38424e" },
+      { name: "Charlie Leroy", skin: "#d9aa87", hair: "#a96044", shirt: "#78805a", bg: "#414535" },
+      { name: "Nora Garcia", skin: "#bd8262", hair: "#33272b", shirt: "#8c6675", bg: "#493d48" },
+      { name: "Yanis Robert", skin: "#eac39f", hair: "#514237", shirt: "#587c82", bg: "#34474a" },
+      { name: "Lou Thomas", skin: "#98684f", hair: "#2d2424", shirt: "#8d805e", bg: "#454238" }
+    ];
+    const svg = document.getElementById("portrait");
+    const caseId = document.getElementById("caseId");
+    const nameLabel = document.getElementById("personName");
+    const scoreLabel = document.getElementById("score");
+    const roundLabel = document.getElementById("round");
+    const feedback = document.getElementById("feedback");
+    const nextButton = document.getElementById("nextButton");
+    const restartButton = document.getElementById("restartButton");
+    const choiceButtons = [...document.querySelectorAll(".choice")];
+    let deck = [];
+    let roundIndex = 0;
+    let points = 0;
+    let selectedAnswer = "";
+    let answered = false;
+
+    function shuffle(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function drawPortrait(person, index) {
+      const hairStyle = index % 3;
+      const hairShape = hairStyle === 0
+        ? '<path d="M72 127c-7-51 16-82 68-82s77 32 68 82l-18-20-10-30-26 14-50-8-16 38z" fill="PERSON_HAIR"/>'
+        : hairStyle === 1
+          ? '<path d="M66 140c-8-59 21-96 74-96s81 37 74 96l-17-10-6-43-24 13-27-12-47 16-10 34z" fill="PERSON_HAIR"/><path d="M73 105c-15 29-8 71 3 82" fill="none" stroke="PERSON_HAIR" stroke-width="18" stroke-linecap="round"/>'
+          : '<path d="M70 128c-8-56 17-84 70-84s76 29 70 84l-18-23-9-24-18 17-31-13-34 11-13 30z" fill="PERSON_HAIR"/><path d="M92 70l12-24m24 13 3-21m28 25 14-19" stroke="PERSON_HAIR" stroke-width="13" stroke-linecap="round"/>';
+      svg.innerHTML = `
+        <defs><linearGradient id="shirtShade" x2="0" y2="1"><stop stop-color="${person.shirt}"/><stop offset="1" stop-color="#252831"/></linearGradient><linearGradient id="bgShade" x2="0" y2="1"><stop stop-color="${person.bg}"/><stop offset="1" stop-color="#22242a"/></linearGradient></defs>
+        <rect x="12" y="12" width="256" height="306" rx="25" fill="url(#bgShade)"/>
+        <circle cx="140" cy="122" r="91" fill="rgba(255,255,255,.035)"/>
+        <path d="M53 318c7-74 36-111 87-111s80 37 87 111" fill="url(#shirtShade)"/>
+        <path d="M117 204l23 24 23-24 12 114h-70z" fill="rgba(255,255,255,.08)"/>
+        <path d="M119 190h42v35c-12 15-30 15-42 0z" fill="${person.skin}"/>
+        <ellipse cx="140" cy="132" rx="62" ry="75" fill="${person.skin}"/>
+        ${hairShape.replaceAll("PERSON_HAIR", person.hair)}
+        <path d="M112 139q9-7 18 0m20 0q9-7 18 0" fill="none" stroke="#392d2b" stroke-width="5" stroke-linecap="round"/>
+        <circle cx="121" cy="145" r="3" fill="#202126"/><circle cx="159" cy="145" r="3" fill="#202126"/>
+        <path d="M131 171q9 7 18 0" fill="none" stroke="#754b43" stroke-width="3" stroke-linecap="round"/>
+        <path d="M140 148l-5 14 8 2" fill="none" stroke="rgba(80,48,42,.35)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M104 119q13-9 24-2m24 0q11-7 24 2" fill="none" stroke="${person.hair}" stroke-width="6" stroke-linecap="round"/>
+        <path d="M31 283h40m138 0h40" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+        <circle cx="42" cy="38" r="2" fill="rgba(255,255,255,.32)"/><circle cx="238" cy="70" r="2" fill="rgba(255,255,255,.3)"/>`;
+    }
+
+    function beginGame() {
+      deck = shuffle(people).slice(0, 8).map(person => ({ ...person, role: Math.random() < 0.5 ? "Policier" : "Criminel" }));
+      roundIndex = 0;
+      points = 0;
+      showRound();
+    }
+
+    function showRound() {
+      if (roundIndex >= deck.length) return showResults();
+      const person = deck[roundIndex];
+      selectedAnswer = "";
+      answered = false;
+      caseId.textContent = `DOSSIER ${String(roundIndex + 1).padStart(2, "0")}`;
+      nameLabel.textContent = person.name;
+      drawPortrait(person, roundIndex);
+      roundLabel.textContent = `${roundIndex + 1} / ${deck.length}`;
+      scoreLabel.innerHTML = `${points} <span style="color:var(--muted);font-size:16px;font-weight:600">/ ${roundIndex}</span>`;
+      feedback.textContent = "Choisis une réponse pour continuer.";
+      feedback.className = "feedback";
+      nextButton.disabled = true;
+      nextButton.textContent = "Valider mon choix";
+      nextButton.hidden = false;
+      restartButton.hidden = true;
+      choiceButtons.forEach(button => { button.disabled = false; button.classList.remove("selected-correct", "selected-wrong"); });
+    }
+
+    function selectAnswer(event) {
+      if (answered) return;
+      selectedAnswer = event.currentTarget.dataset.answer;
+      choiceButtons.forEach(button => button.classList.toggle("selected-correct", button.dataset.answer === selectedAnswer));
+      nextButton.disabled = false;
+    }
+
+    function validateAnswer() {
+      if (answered) {
+        roundIndex++;
+        return showRound();
+      }
+      if (!selectedAnswer) return;
+      answered = true;
+      const correct = deck[roundIndex].role;
+      const isCorrect = selectedAnswer === correct;
+      if (isCorrect) points++;
+      choiceButtons.forEach(button => {
+        button.disabled = true;
+        button.classList.remove("selected-correct");
+        if (button.dataset.answer === correct) button.classList.add("selected-correct");
+        else if (button.dataset.answer === selectedAnswer) button.classList.add("selected-wrong");
+      });
+      scoreLabel.innerHTML = `${points} <span style="color:var(--muted);font-size:16px;font-weight:600">/ ${roundIndex + 1}</span>`;
+      feedback.textContent = isCorrect ? `Bien joué ! C'était un(e) ${correct.toLowerCase()}.` : `Raté ! C'était un(e) ${correct.toLowerCase()}.`;
+      feedback.className = `feedback ${isCorrect ? "good" : "bad"}`;
+      nextButton.textContent = roundIndex === deck.length - 1 ? "Voir mon résultat" : "Dossier suivant";
+    }
+
+    function showResults() {
+      document.getElementById("questionTitle").textContent = points >= 6 ? "Belle enquête !" : "Enquête terminée !";
+      document.getElementById("questionText").textContent = `Tu as trouvé ${points} bonne${points > 1 ? "s" : ""} réponse${points > 1 ? "s" : ""} sur ${deck.length}.`;
+      document.getElementById("choices").hidden = true;
+      feedback.textContent = points === deck.length ? "Score parfait. L'œil de l'enquêteur !" : "Prêt(e) à tenter une nouvelle partie ?";
+      feedback.className = "feedback good";
+      nextButton.hidden = true;
+      restartButton.hidden = false;
+      caseId.textContent = "ENQUÊTE FINIE";
+      nameLabel.textContent = "Résultat final";
+      svg.innerHTML = '<text x="140" y="178" text-anchor="middle" fill="#d7ff70" font-size="80" font-family="sans-serif">★</text><text x="140" y="220" text-anchor="middle" fill="#f3f0e9" font-size="16" font-family="sans-serif">AFFAIRE CLASSÉE</text>';
+      roundLabel.textContent = `${deck.length} / ${deck.length}`;
+      scoreLabel.innerHTML = `${points} <span style="color:var(--muted);font-size:16px;font-weight:600">/ ${deck.length}</span>`;
+    }
+
+    choiceButtons.forEach(button => button.addEventListener("click", selectAnswer));
+    nextButton.addEventListener("click", validateAnswer);
+    restartButton.addEventListener("click", () => {
+      document.getElementById("choices").hidden = false;
+      document.getElementById("questionTitle").textContent = "À ton avis ?";
+      document.getElementById("questionText").textContent = "Regarde bien le portrait et choisis le rôle de cette personne.";
+      beginGame();
+    });
+    beginGame();
+  </script>
+</body>
 </html>
