@@ -4,18 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101114">
-  <meta name="description" content="Un jeu d'enquête fictif : observe les dossiers et devine qui est policier ou criminel.">
+  <meta name="description" content="Un jeu d'enquête fictif illustré par des portraits photo libres d'utilisation.">
   <title>Dossier 09 — Le jeu d'enquête</title>
   <style>
     :root {
       color-scheme: dark;
       --bg: #101114;
       --panel: #191b20;
-      --panel-light: #22252c;
       --text: #f3f0e9;
       --muted: #a4a6ad;
       --red: #ff5b56;
-      --blue: #70a7ff;
       --lime: #d7ff70;
       --line: rgba(255,255,255,.1);
     }
@@ -37,16 +35,15 @@
     .eyebrow { color: var(--lime); font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; }
     h1 { margin: 12px 0 10px; font-size: clamp(38px, 7vw, 72px); line-height: .98; letter-spacing: -.065em; }
     h1 span { color: var(--red); }
-    .intro p { max-width: 550px; margin: 0 auto; color: var(--muted); font-size: 15px; line-height: 1.65; }
+    .intro p { max-width: 580px; margin: 0 auto; color: var(--muted); font-size: 15px; line-height: 1.65; }
     .game { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 18px; align-items: stretch; }
     .portrait-card, .play-card { overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--panel); }
     .portrait-top { display: flex; justify-content: space-between; align-items: center; padding: 17px 20px; color: var(--muted); font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
     .case-id { color: var(--lime); }
-    .portrait-wrap { position: relative; min-height: 350px; display: grid; place-items: center; overflow: hidden; background: #262932; }
-    .portrait-wrap::before, .portrait-wrap::after { position: absolute; content: ""; width: 230px; height: 230px; border: 1px solid rgba(255,255,255,.08); border-radius: 50%; }
-    .portrait-wrap::after { width: 320px; height: 320px; }
-    .portrait { position: relative; z-index: 1; width: min(74%, 300px); height: auto; filter: drop-shadow(0 22px 24px rgba(0,0,0,.32)); }
-    .photo-stamp { position: absolute; z-index: 2; right: 18px; bottom: 17px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.2); border-radius: 7px; color: rgba(255,255,255,.7); background: rgba(15,16,19,.45); font-size: 10px; letter-spacing: .12em; transform: rotate(-4deg); }
+    .portrait-wrap { position: relative; min-height: 350px; overflow: hidden; background: #262932; }
+    .portrait-wrap::after { position: absolute; inset: 0; content: ""; pointer-events: none; background: linear-gradient(0deg, rgba(10,11,14,.32), transparent 40%); }
+    .portrait { display: block; width: 100%; height: 390px; object-fit: cover; object-position: center 38%; }
+    .photo-stamp { position: absolute; z-index: 1; right: 16px; bottom: 15px; padding: 7px 10px; border: 1px solid rgba(255,255,255,.28); border-radius: 7px; color: #fff; background: rgba(16,17,20,.62); font-size: 10px; letter-spacing: .08em; }
     .caption { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding: 17px 20px 19px; }
     .caption strong { display: block; font-size: 15px; }
     .caption small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
@@ -60,7 +57,7 @@
     .question h2 { margin: 0 0 8px; font-size: 25px; letter-spacing: -.04em; }
     .question p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
     .choices { display: grid; gap: 10px; }
-    .choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 16px; border: 1px solid var(--line); border-radius: 11px; color: var(--text); background: var(--panel-light); cursor: pointer; transition: transform .18s ease, border-color .18s ease, background .18s ease; }
+    .choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 0 16px; border: 1px solid var(--line); border-radius: 11px; color: var(--text); background: #22252c; text-align: left; cursor: pointer; transition: transform .2s ease, border-color .2s ease; }
     .choice:hover:not(:disabled) { transform: translateY(-2px); border-color: #676a75; }
     .choice:focus-visible, .next:focus-visible, .restart:focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; }
     .choice:disabled { cursor: default; }
@@ -75,7 +72,8 @@
     .next, .restart { width: 100%; min-height: 49px; border: 0; border-radius: 10px; color: #15170e; background: var(--lime); font-weight: 850; cursor: pointer; transition: filter .2s ease, transform .2s ease; }
     .next:hover, .restart:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .next:disabled { color: #777a70; background: #34363a; cursor: not-allowed; transform: none; }
-    .disclaimer { margin: 22px 0 0; color: #777982; text-align: center; font-size: 11px; line-height: 1.6; }
+    .disclaimer { margin: 22px 0 0; color: #92949c; text-align: center; font-size: 11px; line-height: 1.7; }
+    .disclaimer a { color: #c4c6cc; }
     footer { display: flex; justify-content: space-between; gap: 15px; margin-top: 34px; padding-top: 17px; border-top: 1px solid var(--line); color: #777982; font-size: 11px; }
     [hidden] { display: none !important; }
     @media (max-width: 760px) {
@@ -84,6 +82,7 @@
       .intro { padding: 42px 0 24px; }
       .game { grid-template-columns: 1fr; }
       .portrait-wrap { min-height: 290px; }
+      .portrait { height: 340px; }
       .play-card { min-height: 380px; }
       .question { margin: 0; padding: 23px 0; }
       footer { flex-direction: column; align-items: center; text-align: center; }
@@ -102,22 +101,22 @@
       <section class="intro" aria-labelledby="title">
         <div class="eyebrow">Affaire en cours — à toi de jouer</div>
         <h1 id="title">Qui est <span>qui&nbsp;?</span></h1>
-        <p>Observe chaque portrait, fais ton choix et découvre la réponse. Policier ou criminel&nbsp;? Chaque bonne réponse te rapporte un point.</p>
+        <p>Découvre les dossiers et devine le rôle attribué à chaque personnage fictif. Attention : les photos sont de simples illustrations, elles ne donnent aucun indice !</p>
       </section>
 
       <section class="game" aria-label="Jeu de devinettes">
-        <article class="portrait-card" aria-label="Portrait du dossier">
-          <div class="portrait-top"><span>Pièce à conviction</span><span class="case-id" id="caseId">DOSSIER 01</span></div>
-          <div class="portrait-wrap" id="portraitWrap">
-            <svg class="portrait" id="portrait" viewBox="0 0 280 330" role="img" aria-label="Portrait illustré d'un personnage fictif"></svg>
-            <span class="photo-stamp">ARCHIVE • FICTIVE</span>
+        <article class="portrait-card" aria-label="Photo illustrative du dossier">
+          <div class="portrait-top"><span>Photo illustrative</span><span class="case-id" id="caseId">DOSSIER 01</span></div>
+          <div class="portrait-wrap">
+            <img class="portrait" id="portrait" src="" alt="Portrait photo utilisé comme illustration du personnage fictif" referrerpolicy="no-referrer">
+            <span class="photo-stamp">PHOTO • ILLUSTRATION</span>
           </div>
-          <div class="caption"><div><strong id="personName">Alex Martin</strong><small>Personnage fictif · portrait illustré</small></div><span class="status-dot" aria-hidden="true"></span></div>
+          <div class="caption"><div><strong id="personName">Camille</strong><small>Personnage fictif · photo libre d'utilisation</small></div><span class="status-dot" aria-hidden="true"></span></div>
         </article>
 
         <article class="play-card">
           <div class="score-row"><div><div class="score-label">Ton score</div><div class="score" id="score" aria-live="polite">0 <span style="color:var(--muted);font-size:16px;font-weight:600">/ 0</span></div></div><div class="round" id="round">1 / 8</div></div>
-          <div class="question"><h2 id="questionTitle">À ton avis ?</h2><p id="questionText">Regarde bien le portrait et choisis le rôle de cette personne.</p></div>
+          <div class="question"><h2 id="questionTitle">À ton avis ?</h2><p id="questionText">Quel rôle fictif le scénario attribue-t-il à cette personne ? La photo n'a aucun rapport avec la réponse.</p></div>
           <div class="choices" id="choices" role="group" aria-label="Choisis un rôle">
             <button class="choice" type="button" data-answer="Policier"><span class="choice-name"><span class="choice-icon" aria-hidden="true">★</span> Policier</span><span class="choice-arrow" aria-hidden="true">→</span></button>
             <button class="choice" type="button" data-answer="Criminel"><span class="choice-name"><span class="choice-icon" aria-hidden="true">◈</span> Criminel</span><span class="choice-arrow" aria-hidden="true">→</span></button>
@@ -127,26 +126,25 @@
           <button class="restart" id="restartButton" type="button" hidden>Rejouer une partie</button>
         </article>
       </section>
-      <p class="disclaimer">Tous les personnages et portraits de ce jeu sont fictifs. Le rôle ne peut pas être déduit de l'apparence d'une personne réelle.</p>
+      <p class="disclaimer">Jeu entièrement fictif : les personnes photographiées ne sont ni les personnages ni les rôles décrits. On ne peut pas déduire le métier ou le comportement d'une personne à partir de son apparence. Photos : <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License</a> (utilisation gratuite, attribution non obligatoire).</p>
     </main>
     <footer><span>DOSSIER 09 — Jeu d'observation</span><span>Une partie · 8 dossiers</span></footer>
   </div>
 
   <script>
-    // Personnages et réponses fictifs : les rôles sont attribués au hasard, sans indice physique.
+    // Photos Unsplash utilisées comme illustrations uniquement ; les rôles du jeu sont fictifs et aléatoires.
     const people = [
-      { name: "Alex Martin", skin: "#d8a17e", hair: "#352b2b", shirt: "#657b8c", bg: "#39424c" },
-      { name: "Samira Benali", skin: "#a96f52", hair: "#211c24", shirt: "#95736b", bg: "#45404a" },
-      { name: "Noé Bernard", skin: "#f0c5a1", hair: "#be8252", shirt: "#5d786b", bg: "#344747" },
-      { name: "Lina Moreau", skin: "#c98e69", hair: "#30201e", shirt: "#7d7097", bg: "#423b50" },
-      { name: "Malo Petit", skin: "#e2b294", hair: "#44352e", shirt: "#9a7354", bg: "#4a4036" },
-      { name: "Inès Diallo", skin: "#704632", hair: "#17151a", shirt: "#63768c", bg: "#38424e" },
-      { name: "Charlie Leroy", skin: "#d9aa87", hair: "#a96044", shirt: "#78805a", bg: "#414535" },
-      { name: "Nora Garcia", skin: "#bd8262", hair: "#33272b", shirt: "#8c6675", bg: "#493d48" },
-      { name: "Yanis Robert", skin: "#eac39f", hair: "#514237", shirt: "#587c82", bg: "#34474a" },
-      { name: "Lou Thomas", skin: "#98684f", hair: "#2d2424", shirt: "#8d805e", bg: "#454238" }
+      { name: "Camille", photo: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85" },
+      { name: "Noah", photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=1000&q=85" },
+      { name: "Lina", photo: "https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&fit=crop&w=1000&q=85" },
+      { name: "Adam", photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1000&q=85" },
+      { name: "Inès", photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=1000&q=85" },
+      { name: "Sacha", photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=1000&q=85" },
+      { name: "Jade", photo: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1000&q=85" },
+      { name: "Eliott", photo: "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=1000&q=85" },
+      { name: "Maya", photo: "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?auto=format&fit=crop&w=1000&q=85" }
     ];
-    const svg = document.getElementById("portrait");
+    const portrait = document.getElementById("portrait");
     const caseId = document.getElementById("caseId");
     const nameLabel = document.getElementById("personName");
     const scoreLabel = document.getElementById("score");
@@ -170,31 +168,6 @@
       return copy;
     }
 
-    function drawPortrait(person, index) {
-      const hairStyle = index % 3;
-      const hairShape = hairStyle === 0
-        ? '<path d="M72 127c-7-51 16-82 68-82s77 32 68 82l-18-20-10-30-26 14-50-8-16 38z" fill="PERSON_HAIR"/>'
-        : hairStyle === 1
-          ? '<path d="M66 140c-8-59 21-96 74-96s81 37 74 96l-17-10-6-43-24 13-27-12-47 16-10 34z" fill="PERSON_HAIR"/><path d="M73 105c-15 29-8 71 3 82" fill="none" stroke="PERSON_HAIR" stroke-width="18" stroke-linecap="round"/>'
-          : '<path d="M70 128c-8-56 17-84 70-84s76 29 70 84l-18-23-9-24-18 17-31-13-34 11-13 30z" fill="PERSON_HAIR"/><path d="M92 70l12-24m24 13 3-21m28 25 14-19" stroke="PERSON_HAIR" stroke-width="13" stroke-linecap="round"/>';
-      svg.innerHTML = `
-        <defs><linearGradient id="shirtShade" x2="0" y2="1"><stop stop-color="${person.shirt}"/><stop offset="1" stop-color="#252831"/></linearGradient><linearGradient id="bgShade" x2="0" y2="1"><stop stop-color="${person.bg}"/><stop offset="1" stop-color="#22242a"/></linearGradient></defs>
-        <rect x="12" y="12" width="256" height="306" rx="25" fill="url(#bgShade)"/>
-        <circle cx="140" cy="122" r="91" fill="rgba(255,255,255,.035)"/>
-        <path d="M53 318c7-74 36-111 87-111s80 37 87 111" fill="url(#shirtShade)"/>
-        <path d="M117 204l23 24 23-24 12 114h-70z" fill="rgba(255,255,255,.08)"/>
-        <path d="M119 190h42v35c-12 15-30 15-42 0z" fill="${person.skin}"/>
-        <ellipse cx="140" cy="132" rx="62" ry="75" fill="${person.skin}"/>
-        ${hairShape.replaceAll("PERSON_HAIR", person.hair)}
-        <path d="M112 139q9-7 18 0m20 0q9-7 18 0" fill="none" stroke="#392d2b" stroke-width="5" stroke-linecap="round"/>
-        <circle cx="121" cy="145" r="3" fill="#202126"/><circle cx="159" cy="145" r="3" fill="#202126"/>
-        <path d="M131 171q9 7 18 0" fill="none" stroke="#754b43" stroke-width="3" stroke-linecap="round"/>
-        <path d="M140 148l-5 14 8 2" fill="none" stroke="rgba(80,48,42,.35)" stroke-width="3" stroke-linecap="round"/>
-        <path d="M104 119q13-9 24-2m24 0q11-7 24 2" fill="none" stroke="${person.hair}" stroke-width="6" stroke-linecap="round"/>
-        <path d="M31 283h40m138 0h40" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
-        <circle cx="42" cy="38" r="2" fill="rgba(255,255,255,.32)"/><circle cx="238" cy="70" r="2" fill="rgba(255,255,255,.3)"/>`;
-    }
-
     function beginGame() {
       deck = shuffle(people).slice(0, 8).map(person => ({ ...person, role: Math.random() < 0.5 ? "Policier" : "Criminel" }));
       roundIndex = 0;
@@ -209,7 +182,8 @@
       answered = false;
       caseId.textContent = `DOSSIER ${String(roundIndex + 1).padStart(2, "0")}`;
       nameLabel.textContent = person.name;
-      drawPortrait(person, roundIndex);
+      portrait.src = person.photo;
+      portrait.alt = `Portrait photo illustratif du personnage fictif ${person.name}`;
       roundLabel.textContent = `${roundIndex + 1} / ${deck.length}`;
       scoreLabel.innerHTML = `${points} <span style="color:var(--muted);font-size:16px;font-weight:600">/ ${roundIndex}</span>`;
       feedback.textContent = "Choisis une réponse pour continuer.";
@@ -245,7 +219,7 @@
         else if (button.dataset.answer === selectedAnswer) button.classList.add("selected-wrong");
       });
       scoreLabel.innerHTML = `${points} <span style="color:var(--muted);font-size:16px;font-weight:600">/ ${roundIndex + 1}</span>`;
-      feedback.textContent = isCorrect ? `Bien joué ! C'était un(e) ${correct.toLowerCase()}.` : `Raté ! C'était un(e) ${correct.toLowerCase()}.`;
+      feedback.textContent = isCorrect ? `Bien joué ! Le scénario avait attribué le rôle « ${correct.toLowerCase()} ».` : `Raté ! Le scénario avait attribué le rôle « ${correct.toLowerCase()} ».`;
       feedback.className = `feedback ${isCorrect ? "good" : "bad"}`;
       nextButton.textContent = roundIndex === deck.length - 1 ? "Voir mon résultat" : "Dossier suivant";
     }
@@ -260,7 +234,8 @@
       restartButton.hidden = false;
       caseId.textContent = "ENQUÊTE FINIE";
       nameLabel.textContent = "Résultat final";
-      svg.innerHTML = '<text x="140" y="178" text-anchor="middle" fill="#d7ff70" font-size="80" font-family="sans-serif">★</text><text x="140" y="220" text-anchor="middle" fill="#f3f0e9" font-size="16" font-family="sans-serif">AFFAIRE CLASSÉE</text>';
+      portrait.removeAttribute("src");
+      portrait.alt = "";
       roundLabel.textContent = `${deck.length} / ${deck.length}`;
       scoreLabel.innerHTML = `${points} <span style="color:var(--muted);font-size:16px;font-weight:600">/ ${deck.length}</span>`;
     }
@@ -270,7 +245,7 @@
     restartButton.addEventListener("click", () => {
       document.getElementById("choices").hidden = false;
       document.getElementById("questionTitle").textContent = "À ton avis ?";
-      document.getElementById("questionText").textContent = "Regarde bien le portrait et choisis le rôle de cette personne.";
+      document.getElementById("questionText").textContent = "Quel rôle fictif le scénario attribue-t-il à cette personne ? La photo n'a aucun rapport avec la réponse.";
       beginGame();
     });
     beginGame();
